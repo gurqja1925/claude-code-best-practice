@@ -1,120 +1,120 @@
-# Day 1 — Your First Conversation with Claude Code
+# Day 1 — Claude Code와 처음 대화하기
 
-[Back to Day 0 (Setup)](../day0/README.md)
-
----
-
-You've installed Claude Code. Now what? This guide walks you through three levels of using it — each one gives you more control over **how** Claude does its work.
-
-Think of it like hiring someone:
-1. **Prompting** = asking a stranger on the street for directions
-2. **Agents** = hiring a specialist who always does things a certain way
-3. **Skills** = that specialist having specific training for specific tasks
+[Day 0 (설치)로 돌아가기](../day0/README.md)
 
 ---
 
-## Level 1: Prompting (Just Ask)
+Claude Code를 설치했습니다. 이제 무엇을 하면 될까요? 이 안내서는 Claude Code를 쓰는 세 가지 단계를 차례로 보여 드립니다. 단계가 올라갈수록 Claude가 **어떻게** 일하는지를 더 세밀하게 정할 수 있습니다.
 
-> 🧠 **Think of it like** texting a friend who knows a lot. You ask "what's the weather in Karachi?" and they'll give you *an* answer — but you have no idea if they checked a weather app, looked out their window, or just guessed from memory.
+사람을 고용하는 것에 비유해 보세요.
+1. **프롬프트(Prompting)** = 길에서 처음 보는 사람에게 길을 묻는 것
+2. **에이전트(Agents)** = 항상 정해진 방식으로 일하는 전문가를 고용하는 것
+3. **스킬(Skills)** = 그 전문가가 특정 업무에 맞는 교육을 따로 받은 것
 
-Open your terminal and type `claude`. You're now in a conversation. Try typing:
+---
+
+## 1단계: 프롬프트 (그냥 물어보기)
+
+> 🧠 **비유하자면** 아는 게 많은 친구에게 문자를 보내는 것과 같습니다. "카라치 날씨 어때?"라고 물으면 친구는 *어떤* 대답이든 해 줍니다. 하지만 날씨 앱을 확인했는지, 창밖을 봤는지, 그냥 기억으로 짐작했는지는 알 수 없습니다.
+
+터미널을 열고 `claude`를 입력하세요. 이제 대화가 시작되었습니다. 이렇게 입력해 보세요.
 
 ```
 what is the weather in Karachi?
 ```
 
-Claude will answer — but **how** it answers is unpredictable. It might:
-- Pull from its training data (which could be outdated)
-- Search the web (if web tools are available)
-- Give you a general answer instead of real-time data
+Claude가 대답은 하지만, **어떤 방식으로** 대답할지는 예측할 수 없습니다. 예를 들어 이럴 수 있습니다.
+- 학습한 데이터에서 답을 꺼냅니다 (오래된 정보일 수 있음)
+- 웹을 검색합니다 (웹 검색 도구를 쓸 수 있는 경우)
+- 실시간 정보 대신 일반적인 대답을 합니다
 
-This is perfectly fine for quick questions! But if you need **consistent, reliable results**, prompting alone isn't enough.
+간단한 질문이라면 이걸로 충분합니다! 하지만 **매번 똑같이 믿을 수 있는 결과**가 필요하다면, 프롬프트만으로는 부족합니다.
 
-### When Prompting Works Great
+### 프롬프트가 잘 통하는 경우
 
-- Asking questions about your codebase ("what does this file do?")
-- Writing or editing documents ("rewrite this email to sound more professional")
-- Brainstorming ideas ("give me 5 subject lines for this campaign")
-- Explaining things ("explain this error message like I'm not a developer")
+- 내 코드에 대해 질문할 때 ("이 파일은 무슨 일을 해?")
+- 문서를 쓰거나 고칠 때 ("이 이메일을 더 격식 있게 다시 써 줘")
+- 아이디어를 낼 때 ("이 캠페인에 쓸 이메일 제목 5개 만들어 줘")
+- 무언가를 설명받을 때 ("이 오류 메시지를 개발자가 아닌 사람도 알 수 있게 설명해 줘")
 
-### The Limitation
+### 한계
 
-Every time you ask "what's the weather?", Claude might fetch data differently — or not fetch real data at all. There's no guarantee it uses the same source or method twice.
+"날씨 어때?"라고 물을 때마다 Claude는 정보를 다른 방식으로 가져올 수도 있고, 실제 정보를 아예 가져오지 않을 수도 있습니다. 매번 같은 출처나 같은 방법을 쓴다는 보장이 없습니다.
 
 ---
 
-## Level 2: Agents (The Specialist)
+## 2단계: 에이전트 (전문가)
 
-An **agent** is Claude playing a specific role — like assigning a job title.
+**에이전트**는 Claude가 특정 역할을 맡는 것입니다. 직함을 정해 주는 것과 비슷합니다.
 
-> 🧠 **Think of it like** a restaurant kitchen. Without an agent, you walk into a random kitchen and shout "make me pasta!" — whoever hears you might boil instant noodles or make a five-course Italian meal. With an agent, you hire a **Pasta Chef** whose job description says: *"Always use fresh ingredients, always cook al dente, always plate it the same way."* Now you know exactly what you're getting, every single time.
+> 🧠 **비유하자면** 식당 주방과 같습니다. 에이전트가 없으면, 아무 주방에나 들어가서 "파스타 만들어 줘!"라고 외치는 셈입니다. 그 말을 들은 사람이 라면을 끓일 수도 있고, 5코스 이탈리아 요리를 만들 수도 있습니다. 에이전트가 있으면, *"항상 신선한 재료를 쓰고, 항상 알 덴테로 삶고, 항상 같은 방식으로 담는다"*는 업무 설명서를 가진 **파스타 셰프**를 고용하는 것입니다. 이제 매번 무엇이 나올지 정확히 알 수 있습니다.
 
-Here's the same idea applied to Claude:
+같은 생각을 Claude에 적용하면 이렇습니다.
 
-> **Without an agent:** You ask Claude "What's the weather in Dubai?"
-> It might check its training data, search the web, or make a best guess. You don't know what it'll do.
+> **에이전트 없이:** Claude에게 "두바이 날씨 어때?"라고 묻습니다.
+> 학습 데이터를 볼 수도, 웹을 검색할 수도, 그럴듯하게 짐작할 수도 있습니다. 어떻게 할지 알 수 없습니다.
 >
-> **With an agent:** A `weather-agent` has a clear job description:
-> *"Always check the Open-Meteo API for Dubai. Always return the temperature in a specific format."*
-> Same question, same approach, every time.
+> **에이전트와 함께:** `weather-agent`에게는 분명한 업무 설명서가 있습니다.
+> *"두바이 날씨는 항상 Open-Meteo API에서 확인한다. 기온은 항상 정해진 형식으로 알려 준다."*
+> 같은 질문에는 매번 같은 방식으로 답합니다.
 
-### Real Example from This Repo
+### 이 저장소의 실제 예시
 
-This repo has a `weather-agent` — its entire job is fetching Dubai's temperature. Here's what makes it different from just prompting:
+이 저장소에는 `weather-agent`가 있습니다. 이 에이전트가 하는 일은 오직 두바이의 기온을 가져오는 것뿐입니다. 그냥 프롬프트를 쓰는 것과 무엇이 다른지 보세요.
 
-| | Prompting | Agent |
+| | 프롬프트 | 에이전트 |
 |---|---|---|
-| **Source** | Could be anywhere | Always Open-Meteo API |
-| **Location** | Whatever Claude picks | Always Dubai (lat: 25.2, lon: 55.3) |
-| **Format** | Random paragraph | Clean temperature + unit |
-| **Consistency** | Different every time | Same method, every time |
+| **출처** | 어디서든 가져올 수 있음 | 항상 Open-Meteo API |
+| **위치** | Claude가 고르는 대로 | 항상 두바이 (위도: 25.2, 경도: 55.3) |
+| **형식** | 그때그때 다른 문단 | 깔끔한 기온 + 단위 |
+| **일관성** | 매번 다름 | 매번 같은 방법 |
 
-### The Takeaway
+### 핵심 정리
 
-Agents give you **predictability**. Same question → same approach → same quality. That's the advantage — not that agents are smarter, but that they're **consistent**.
+에이전트는 **예측 가능성**을 줍니다. 같은 질문 → 같은 방식 → 같은 품질. 에이전트의 장점은 더 똑똑하다는 것이 아니라, **늘 한결같다**는 것입니다.
 
 ---
 
-## Level 3: Skills (The Training)
+## 3단계: 스킬 (교육)
 
-A **skill** is a specific capability that an agent (or Claude itself) can use.
+**스킬**은 에이전트(또는 Claude 자신)가 사용할 수 있는 구체적인 능력입니다.
 
-> 🧠 **Think of it like** a new employee's training manual. When someone joins your team, they have a role (agent), but they also go through specific training modules — how to use the CRM, how to write a proposal, how to run a standup. Each training module is a **skill**. The role tells them *what* they are; the skills tell them *how* to do specific things.
+> 🧠 **비유하자면** 신입 직원의 교육 매뉴얼과 같습니다. 누군가 팀에 들어오면 맡은 역할(에이전트)이 있지만, 그와 함께 CRM 쓰는 법, 제안서 쓰는 법, 아침 회의 진행하는 법 같은 교육 과정도 하나씩 거칩니다. 이 교육 과정 하나하나가 **스킬**입니다. 역할은 그 사람이 *무엇*을 맡는지 알려 주고, 스킬은 구체적인 일을 *어떻게* 하는지 알려 줍니다.
 
-Now think about a real person:
+이제 실제 사람을 떠올려 보세요.
 
-> **Shayan** has many skills:
-> - Engineering skill — can write code
-> - Gaming skill — knows game mechanics
-> - Reading skill — can digest and summarize long documents
+> **Shayan**에게는 여러 가지 스킬이 있습니다.
+> - 엔지니어링 스킬 — 코드를 짤 수 있음
+> - 게임 스킬 — 게임 규칙과 구조를 잘 앎
+> - 독서 스킬 — 긴 문서를 소화해서 요약할 수 있음
 >
-> Each skill has its own knowledge and methods. Shayan uses the right skill for the right task.
+> 스킬마다 고유한 지식과 방법이 있습니다. Shayan은 일에 맞는 스킬을 골라 씁니다.
 
-Claude works the same way. The `weather-agent` has a skill called `weather-fetcher`:
+Claude도 똑같이 작동합니다. `weather-agent`에게는 `weather-fetcher`라는 스킬이 있습니다.
 
-- The **agent** (`weather-agent`) = the person with the job title "Weather Reporter"
-- The **skill** (`weather-fetcher`) = the specific training on *how* to fetch weather data
+- **에이전트** (`weather-agent`) = "날씨 리포터"라는 직함을 가진 사람
+- **스킬** (`weather-fetcher`) = 날씨 정보를 *어떻게* 가져오는지에 대한 구체적인 교육
 
-The skill contains exact instructions:
-1. Call this specific API URL
-2. Extract the temperature from this specific field in the response
-3. Return it in this specific format
+스킬에는 정확한 지시 사항이 들어 있습니다.
+1. 이 특정 API 주소를 호출한다
+2. 응답에서 이 특정 항목의 기온 값을 꺼낸다
+3. 이 특정 형식으로 알려 준다
 
-### Why Separate Agents and Skills?
+### 왜 에이전트와 스킬을 나눌까요?
 
-Because **one agent can have multiple skills**, and **one skill can be used by multiple agents**.
+**에이전트 하나가 여러 스킬을 가질 수 있고**, **스킬 하나를 여러 에이전트가 쓸 수 있기** 때문입니다.
 
-For example, imagine you create:
-- A `daily-report-agent` that summarizes your day
-- It could use a `weather-fetcher` skill (for weather) + a `calendar-reader` skill (for meetings) + a `email-summarizer` skill (for email highlights)
+예를 들어 이런 것을 만든다고 상상해 보세요.
+- 하루를 요약해 주는 `daily-report-agent`
+- 이 에이전트는 `weather-fetcher` 스킬(날씨) + `calendar-reader` 스킬(회의 일정) + `email-summarizer` 스킬(주요 이메일 요약)을 함께 쓸 수 있습니다
 
-Skills are reusable building blocks. Agents are the people who use them.
+스킬은 다시 쓸 수 있는 부품입니다. 에이전트는 그 부품을 쓰는 사람입니다.
 
 ---
 
-## Putting It All Together
+## 모두 합쳐 보기
 
-Here's the full picture:
+전체 그림은 이렇습니다.
 
 ```
 Level 1: PROMPTING
@@ -130,20 +130,20 @@ You → Weather Agent → Uses weather-fetcher skill
                       (predictable method with specific instructions)
 ```
 
-Each level adds more control:
+단계가 올라갈수록 더 많은 것을 정할 수 있습니다.
 
-| Level | What You Control | Best For |
+| 단계 | 내가 정하는 것 | 이럴 때 좋아요 |
 |-------|-----------------|----------|
-| **Prompting** | The question | Quick one-off questions |
-| **Agents** | The question + who answers | Repeatable tasks |
-| **Skills** | The question + who answers + how they do it | Critical workflows |
+| **프롬프트** | 질문 | 한 번으로 끝나는 간단한 질문 |
+| **에이전트** | 질문 + 누가 답할지 | 반복되는 업무 |
+| **스킬** | 질문 + 누가 답할지 + 어떻게 할지 | 중요한 업무 흐름 |
 
 ---
 
-## What's Next?
+## 다음은 무엇을 할까요?
 
-For now, spend time at **Level 1** — just prompt. Get comfortable asking Claude questions in the terminal. The more you use it, the more you'll notice tasks that would benefit from an agent.
+지금은 **1단계**에서 시간을 보내세요. 그냥 프롬프트로 물어보면 됩니다. 터미널에서 Claude에게 질문하는 데 익숙해지세요. 많이 쓸수록 에이전트를 만들면 좋을 만한 업무가 눈에 들어오기 시작할 것입니다.
 
 ---
 
-[Back to Day 0 (Setup)](../day0/README.md)
+[Day 0 (설치)로 돌아가기](../day0/README.md)
