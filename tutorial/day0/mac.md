@@ -1,18 +1,18 @@
-# macOS Setup
+# macOS 설치 안내
 
-[Back to Day 0](README.md)
+[Day 0으로 돌아가기](README.md)
 
 ---
 
-**Terminal**
-- Open Terminal (press `Cmd + Space`, type "Terminal", hit Enter)
+**터미널**
+- 터미널을 여세요 (`Cmd + Space`를 누르고 "Terminal"을 입력한 뒤 Enter)
 
 **Homebrew**
-- Check if Homebrew is already installed:
+- Homebrew가 이미 설치되어 있는지 확인하세요.
   ```bash
   brew --version
   ```
-- If you get "command not found", install Homebrew first:
+- "command not found"(명령어를 찾을 수 없음)가 나오면 먼저 Homebrew를 설치하세요.
   ```bash
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   ```
@@ -22,11 +22,11 @@
   brew install --cask claude-code
   ```
 
-**Verify**
+**확인**
 - ```bash
   claude --version
   ```
 
 ---
 
-Now head back to [README.md](README.md) for authentication setup.
+이제 로그인 설정을 위해 [README.md](README.md)로 돌아가세요.
