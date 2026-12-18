@@ -1,48 +1,48 @@
-# Squash Merging & PR Size Distribution — Tips from Boris Cherny
+# 스쿼시 병합과 PR 크기 분포 — Boris Cherny의 팁
 
-A summary of insights shared by Boris Cherny ([@bcherny](https://x.com/bcherny)), creator of Claude Code, on March 25, 2026.
+Claude Code를 만든 Boris Cherny([@bcherny](https://x.com/bcherny))가 2026년 3월 25일에 공유한 내용을 정리했습니다.
 
 <table width="100%">
 <tr>
-<td><a href="../">← Back to Claude Code Best Practice</a></td>
+<td><a href="../">← Claude Code 베스트 프랙티스로 돌아가기</a></td>
 <td align="right"><img src="../!/claude-jumping.svg" alt="Claude" width="60" /></td>
 </tr>
 </table>
 
 ---
 
-## 1/ 266 Contributions in a Single Day — Always Squash
+## 1/ 하루에 266건의 기여 — 항상 스쿼시하기
 
-Boris shared his GitHub contribution graph showing **266 contributions on March 24th** — from **141 PRs, always squashed** with a median of **118 lines** per PR.
+Boris는 자신의 GitHub 기여 그래프를 공유했는데, **3월 24일 하루에만 266건의 기여**가 있었습니다 — **PR 141개를 모두 스쿼시(squash)로 병합**했고, PR 하나당 변경 줄 수의 중간값은 **118줄**이었습니다.
 
-- Squash merging combines all branch commits into a single commit on the target branch — keeping history clean and linear
-- Each PR = one commit makes it easy to revert entire features and simplifies `git bisect`
-- At high-velocity AI-assisted workflows (141 PRs/day), squash is the pragmatic choice — individual "fix lint", "try this" commits within a branch are noise
+- 스쿼시 병합은 작업 브랜치의 여러 커밋(저장 기록)을 대상 브랜치에서 하나의 커밋으로 합쳐 줍니다 — 그래서 기록이 깔끔하고 한 줄로 정리됩니다
+- PR 하나 = 커밋 하나이므로 기능 전체를 쉽게 되돌릴 수 있고, `git bisect`(문제가 생긴 시점을 찾는 도구)도 간단해집니다
+- AI의 도움으로 아주 빠르게 일하는 환경(하루 PR 141개)에서는 스쿼시가 현실적인 선택입니다 — 브랜치 안의 "fix lint", "try this" 같은 자잘한 커밋은 그냥 잡음일 뿐입니다
 
-<a href="https://x.com/bcherny/status/2038552880018538749"><img src="assets/boris-26-3-25/1.png" alt="Boris Cherny — 266 contributions, always squashed" width="50%" /></a>
+<a href="https://x.com/bcherny/status/2038552880018538749"><img src="assets/boris-26-3-25/1.png" alt="Boris Cherny — 266건의 기여, 모두 스쿼시 병합" width="50%" /></a>
 
 ---
 
-## 2/ PR Size Distribution — Keep PRs Small
+## 2/ PR 크기 분포 — PR은 작게 유지하기
 
-Boris shared the size distribution across those 141 PRs, totaling **45,032 lines changed** (additions + deletions):
+Boris는 이 PR 141개의 크기 분포도 공유했습니다. 변경된 줄은 모두 합쳐 **45,032줄**(추가 + 삭제)입니다.
 
-| Metric | Lines (add+del) | Meaning |
+| 지표 | 줄 수 (추가+삭제) | 의미 |
 |--------|---------------:|---------|
-| **p50** | **118** | Median PR size — half of all PRs were 118 lines or fewer |
-| p90 | 498 | 90% of PRs were under 500 lines |
-| **p99** | **2,978** | Only ~1 PR exceeded ~3K lines |
-| min | 2 | Smallest PR — a quick 2-line fix |
-| max | 10,459 | Largest single PR — likely a migration or generated code |
+| **p50** | **118** | PR 크기의 중간값 — 전체 PR의 절반이 118줄 이하였음 |
+| p90 | 498 | PR의 90%가 500줄 미만이었음 |
+| **p99** | **2,978** | 약 3천 줄을 넘은 PR은 1개 정도뿐 |
+| min | 2 | 가장 작은 PR — 2줄짜리 간단한 수정 |
+| max | 10,459 | 가장 큰 PR 하나 — 아마도 데이터 이전(마이그레이션)이나 자동 생성된 코드 |
 
-- A **median of 118 lines** means most PRs are focused and reviewable, even at 141 PRs/day
-- The distribution is heavily right-skewed — the occasional large PR is inevitable (bulk renames, migrations), but the norm is tight
-- Small PRs reduce merge conflict risk, are easier to review, and pair perfectly with squash merging for clean reverts
+- **중간값이 118줄**이라는 것은, 하루 PR이 141개나 되는데도 대부분의 PR이 한 가지 일에 집중되어 있고 검토하기 쉽다는 뜻입니다
+- 분포가 한쪽(큰 쪽)으로 길게 치우쳐 있습니다 — 가끔 큰 PR이 나오는 것은 피할 수 없지만(이름 일괄 변경, 마이그레이션 등), 보통은 작고 촘촘합니다
+- 작은 PR은 병합 충돌 위험을 줄이고, 검토하기 쉬우며, 스쿼시 병합과 함께 쓰면 깔끔하게 되돌리기에도 딱 좋습니다
 
-<a href="https://x.com/bcherny/status/2038552880018538749"><img src="assets/boris-26-3-25/2.png" alt="Boris Cherny — PR size distribution table" width="50%" /></a>
+<a href="https://x.com/bcherny/status/2038552880018538749"><img src="assets/boris-26-3-25/2.png" alt="Boris Cherny — PR 크기 분포 표" width="50%" /></a>
 
 ---
 
-## Sources
+## 출처
 
-- [Boris Cherny (@bcherny) on X — March 25, 2026](https://x.com/bcherny)
+- [X의 Boris Cherny (@bcherny) — 2026년 3월 25일](https://x.com/bcherny)

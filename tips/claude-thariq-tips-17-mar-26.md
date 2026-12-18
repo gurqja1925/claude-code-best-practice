@@ -1,260 +1,260 @@
-# Lessons from Building Claude Code: How We Use Skills — Thariq
+# Claude Code를 만들며 얻은 교훈: 우리가 스킬을 사용하는 방법 — Thariq
 
-A comprehensive guide on how Anthropic uses skills internally, shared by Thariq ([@trq212](https://x.com/trq212)) on March 17, 2026.
+Anthropic이 내부에서 스킬을 어떻게 사용하는지에 대한 종합 가이드로, Thariq([@trq212](https://x.com/trq212))가 2026년 3월 17일에 공유했습니다.
 
 <table width="100%">
 <tr>
-<td><a href="../">← Back to Claude Code Best Practice</a></td>
+<td><a href="../">← Claude Code Best Practice로 돌아가기</a></td>
 <td align="right"><img src="../!/claude-jumping.svg" alt="Claude" width="60" /></td>
 </tr>
 </table>
 
 ---
 
-## Context
+## 배경
 
-Skills have become one of the most used extension points in Claude Code. They're flexible, easy to make, and simple to distribute. But this flexibility also makes it hard to know what works best. Thariq shares the lessons learned from using skills extensively at Anthropic with hundreds of them in active use.
+스킬은 Claude Code에서 가장 많이 쓰이는 확장 기능 중 하나가 되었습니다. 유연하고, 만들기 쉽고, 배포하기도 간단합니다. 하지만 이런 유연함 때문에 무엇이 가장 효과적인지 알기 어렵기도 합니다. Thariq는 수백 개의 스킬을 실제로 사용 중인 Anthropic에서 스킬을 폭넓게 활용하며 얻은 교훈을 공유합니다.
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/1.png" alt="Thariq intro tweet" width="50%" /></a>
-
----
-
-## What are Skills?
-
-A common misconception is that skills are "just markdown files", but the most interesting part is that they're **folders** that can include scripts, assets, data, etc. — things the agent can discover, explore, and manipulate. Skills also have a wide variety of configuration options including registering dynamic hooks.
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/2.png" alt="What are Skills?" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/1.png" alt="Thariq의 소개 트윗" width="50%" /></a>
 
 ---
 
-## Types of Skills
+## 스킬이란?
 
-After cataloging all of their skills, the team noticed they cluster into 9 recurring categories. The best skills fit cleanly into one; the more confusing ones straddle several.
+흔히 스킬을 "그냥 마크다운 파일"이라고 오해하지만, 가장 흥미로운 점은 스킬이 스크립트, 자료(에셋), 데이터 등을 담을 수 있는 **폴더**라는 것입니다. 에이전트가 이를 찾아보고, 탐색하고, 다룰 수 있습니다. 또한 스킬에는 동적 훅(hook) 등록을 포함해 다양한 설정 옵션이 있습니다.
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/3.png" alt="Types of Skills grid" width="50%" /></a>
-
----
-
-### 1/ Library & API Reference
-
-Skills that explain how to correctly use a library, CLI, or SDKs. These could be for internal libraries or common libraries that Claude Code sometimes has trouble with. They often include a folder of reference code snippets and a list of gotchas to avoid when writing a script.
-
-**Examples:** billing-lib, internal-platform-cli, frontend-design
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/4.png" alt="Library & API Reference" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/2.png" alt="스킬이란?" width="50%" /></a>
 
 ---
 
-### 2/ Product Verification
+## 스킬의 종류
 
-Skills that describe how to test or verify that your code is working. These are often paired with an external tool like Playwright, tmux, etc. Verification skills are extremely useful for ensuring Claude's output is correct. It can be worth having an engineer spend a week just making your verification skills excellent.
+팀이 보유한 모든 스킬을 정리해 보니, 반복적으로 나타나는 9가지 범주로 묶인다는 것을 알게 되었습니다. 가장 좋은 스킬은 한 범주에 깔끔하게 들어맞고, 헷갈리는 스킬일수록 여러 범주에 걸쳐 있습니다.
 
-**Examples:** signup-flow-driver, checkout-verifier, tmux-cli-driver
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/5.png" alt="Product Verification" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/3.png" alt="스킬 종류 표" width="50%" /></a>
 
 ---
 
-### 3/ Data Fetching & Analysis
+### 1/ 라이브러리 및 API 참고 자료
 
-Skills that connect to your data and monitoring stacks. These might include libraries to fetch your data with credentials, specific dashboard IDs, etc., as well as instructions on common workflows or ways to get data.
+라이브러리, CLI, SDK를 올바르게 사용하는 방법을 설명하는 스킬입니다. 사내 라이브러리일 수도 있고, Claude Code가 가끔 다루기 어려워하는 일반 라이브러리일 수도 있습니다. 보통 참고용 코드 조각을 모아둔 폴더와, 스크립트를 작성할 때 피해야 할 함정(gotcha) 목록이 포함됩니다.
 
-**Examples:** funnel-query, cohort-compare, grafana
+**예시:** billing-lib, internal-platform-cli, frontend-design
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/6.png" alt="Data Fetching & Analysis" width="50%" /></a>
-
----
-
-### 4/ Business Process & Team Automation
-
-Skills that automate repetitive workflows into one command. These are usually fairly simple instructions but might have more complicated dependencies on other skills or MCPs. Saving previous results in log files can help the model stay consistent and reflect on previous executions of the workflow.
-
-**Examples:** standup-post, create-\<ticket-system\>-ticket, weekly-recap
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/7.png" alt="Business Process & Team Automation" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/4.png" alt="라이브러리 및 API 참고 자료" width="50%" /></a>
 
 ---
 
-### 5/ Code Scaffolding & Templates
+### 2/ 제품 검증
 
-Skills that generate framework boilerplate for a specific function in the codebase. You might combine these skills with scripts that can be composed. They are especially useful when your scaffolding has natural language requirements that can't be purely covered by code.
+코드가 제대로 작동하는지 테스트하거나 검증하는 방법을 설명하는 스킬입니다. Playwright, tmux 같은 외부 도구와 함께 쓰이는 경우가 많습니다. 검증 스킬은 Claude의 결과물이 정확한지 확인하는 데 매우 유용합니다. 엔지니어 한 명이 일주일 동안 검증 스킬을 훌륭하게 다듬는 데만 시간을 써도 그만한 가치가 있을 정도입니다.
 
-**Examples:** new-\<framework\>-workflow, new-migration, create-app
+**예시:** signup-flow-driver, checkout-verifier, tmux-cli-driver
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/8.png" alt="Code Scaffolding & Templates" width="50%" /></a>
-
----
-
-### 6/ Code Quality & Review
-
-Skills that enforce code quality inside of your org and help review code. These can include deterministic scripts or tools for maximum robustness. You may want to run these skills automatically as part of hooks or inside of a GitHub Action.
-
-**Examples:** adversarial-review, code-style, testing-practices
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/9.png" alt="Code Quality & Review" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/5.png" alt="제품 검증" width="50%" /></a>
 
 ---
 
-### 7/ CI/CD & Deployment
+### 3/ 데이터 조회 및 분석
 
-Skills that help you fetch, push, and deploy code inside of your codebase. These skills may reference other skills to collect data.
+데이터 및 모니터링 시스템에 연결하는 스킬입니다. 인증 정보로 데이터를 가져오는 라이브러리, 특정 대시보드 ID 등과 함께, 자주 쓰는 작업 흐름이나 데이터를 얻는 방법에 대한 안내가 포함될 수 있습니다.
 
-**Examples:** babysit-pr, deploy-\<service\>, cherry-pick-prod
+**예시:** funnel-query, cohort-compare, grafana
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/10.png" alt="CI/CD & Deployment" width="50%" /></a>
-
----
-
-### 8/ Runbooks
-
-Skills that take a symptom (such as a Slack thread, alert, or error signature), walk through a multi-tool investigation, and produce a structured report.
-
-**Examples:** \<service\>-debugging, oncall-runner, log-correlator
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/11.png" alt="Runbooks" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/6.png" alt="데이터 조회 및 분석" width="50%" /></a>
 
 ---
 
-### 9/ Infrastructure Operations
+### 4/ 업무 프로세스 및 팀 자동화
 
-Skills that perform routine maintenance and operational procedures — some of which involve destructive actions that benefit from guardrails. These make it easier for engineers to follow best practices in critical operations.
+반복되는 업무 흐름을 명령어 하나로 자동화하는 스킬입니다. 보통은 꽤 간단한 지시문이지만, 다른 스킬이나 MCP에 좀 더 복잡하게 의존할 수도 있습니다. 이전 실행 결과를 로그 파일에 저장해 두면, 모델이 일관성을 유지하고 이전에 이 작업을 어떻게 수행했는지 되돌아보는 데 도움이 됩니다.
 
-**Examples:** \<resource\>-orphans, dependency-management, cost-investigation
+**예시:** standup-post, create-\<ticket-system\>-ticket, weekly-recap
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/12.png" alt="Infrastructure Operations" width="50%" /></a>
-
----
-
-## Tips for Making Skills
-
-9 best practices for writing effective skills, plus guidance on distribution and measurement.
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/13.png" alt="Tips for Making Skills grid" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/7.png" alt="업무 프로세스 및 팀 자동화" width="50%" /></a>
 
 ---
 
-### Tip 1: Don't State the Obvious
+### 5/ 코드 뼈대 및 템플릿
 
-Claude Code knows a lot about your codebase, and Claude knows a lot about coding, including many default opinions. If you're publishing a skill that is primarily about knowledge, try to focus on information that pushes Claude out of its normal way of thinking. The frontend design skill is a great example — it was built by iterating with customers on improving Claude's design taste, avoiding classic patterns like the Inter font and purple gradients.
+코드베이스의 특정 기능을 위한 프레임워크 기본 코드(보일러플레이트)를 만들어주는 스킬입니다. 조합해서 쓸 수 있는 스크립트와 함께 사용할 수도 있습니다. 코드만으로는 다 담을 수 없는, 자연어로 된 요구 사항이 있을 때 특히 유용합니다.
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/14.png" alt="Don't State the Obvious" width="50%" /></a>
+**예시:** new-\<framework\>-workflow, new-migration, create-app
 
----
-
-### Tip 2: Build a Gotchas Section
-
-The highest-signal content in any skill is the Gotchas section. These sections should be built up from common failure points that Claude runs into when using your skill. Ideally, you will update your skill over time to capture these gotchas.
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/15.png" alt="Build a Gotchas Section" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/8.png" alt="코드 뼈대 및 템플릿" width="50%" /></a>
 
 ---
 
-### Tip 3: Use the File System & Progressive Disclosure
+### 6/ 코드 품질 및 리뷰
 
-A skill is a folder, not just a markdown file. You should think of the entire file system as a form of context engineering and progressive disclosure. Tell Claude what files are in your skill, and it will read them at appropriate times. The simplest form is to point to other markdown files — e.g., split detailed function signatures and usage examples into `references/api.md`. You can have folders of references, scripts, examples, etc.
+조직 내에서 코드 품질 기준을 지키게 하고 코드 리뷰를 돕는 스킬입니다. 최대한 안정적으로 동작하도록 항상 같은 결과를 내는 스크립트나 도구를 포함할 수 있습니다. 이런 스킬은 훅의 일부로 또는 GitHub Action 안에서 자동으로 실행되도록 할 수도 있습니다.
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/16.png" alt="Progressive Disclosure" width="50%" /></a>
+**예시:** adversarial-review, code-style, testing-practices
 
----
-
-### Tip 4: Avoid Railroading Claude
-
-Claude will generally try to stick to your instructions, and because skills are so reusable you'll want to be careful of being too specific. Give Claude the information it needs, but give it the flexibility to adapt to the situation. Instead of prescriptive step-by-step instructions, give the goal and constraints.
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/17.png" alt="Avoid Railroading Claude" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/9.png" alt="코드 품질 및 리뷰" width="50%" /></a>
 
 ---
 
-### Tip 5: Think through the Setup
+### 7/ CI/CD 및 배포
 
-Some skills may need to be set up with context from the user. A good pattern is to store this setup information in a `config.json` file in the skill directory. If the config is not set up, the agent can then ask the user for information. You can instruct Claude to use the AskUserQuestion tool for structured, multiple choice questions.
+코드베이스 안에서 코드를 가져오고(fetch), 올리고(push), 배포하는 것을 돕는 스킬입니다. 이런 스킬은 데이터를 모으기 위해 다른 스킬을 참조할 수도 있습니다.
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/18.png" alt="Think through the Setup" width="50%" /></a>
+**예시:** babysit-pr, deploy-\<service\>, cherry-pick-prod
 
----
-
-### Tip 6: The Description Field Is For the Model
-
-When Claude Code starts a session, it builds a listing of every available skill with its description. This listing is what Claude scans to decide "is there a skill for this request?" Which means the description field is not a summary — it's a description of **when to trigger** this skill. Write it for the model.
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/19.png" alt="Description = Trigger" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/10.png" alt="CI/CD 및 배포" width="50%" /></a>
 
 ---
 
-### Tip 7: Memory & Storing Data
+### 8/ 런북(대응 매뉴얼)
 
-Some skills can include a form of memory by storing data within them. You could store data in anything as simple as an append-only text log file or JSON files, or as complicated as a SQLite database. Data stored in the skill directory may be deleted when you upgrade the skill, so use `${CLAUDE_PLUGIN_DATA}` as a stable folder per plugin to store data in.
+증상(예: Slack 스레드, 알림, 오류 패턴)을 받아서, 여러 도구를 사용해 조사를 진행하고, 체계적인 보고서를 만들어내는 스킬입니다.
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/20.png" alt="Memory & Storing Data" width="50%" /></a>
+**예시:** \<service\>-debugging, oncall-runner, log-correlator
 
----
-
-### Tip 8: Store Scripts & Generate Code
-
-One of the most powerful tools you can give Claude is code. Giving Claude scripts and libraries lets Claude spend its turns on composition, deciding what to do next rather than reconstructing boilerplate. Claude can then generate scripts on the fly to compose this functionality for more advanced analysis.
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/21.png" alt="Store Scripts & Generate Code" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/11.png" alt="런북" width="50%" /></a>
 
 ---
 
-### Tip 9: On Demand Hooks
+### 9/ 인프라 운영
 
-Skills can include hooks that are only activated when the skill is called, and last for the duration of the session. Use this for more opinionated hooks that you don't want to run all the time but are extremely useful sometimes.
+정기적인 유지보수와 운영 절차를 수행하는 스킬입니다. 그중 일부는 되돌릴 수 없는 작업을 포함하므로 안전장치가 있으면 좋습니다. 이런 스킬은 엔지니어가 중요한 운영 작업에서 모범 사례를 더 쉽게 따르도록 해줍니다.
 
-**Examples:**
-- `/careful` — blocks rm -rf, DROP TABLE, force-push, kubectl delete via PreToolUse matcher on Bash
-- `/freeze` — blocks any Edit/Write that's not in a specific directory
+**예시:** \<resource\>-orphans, dependency-management, cost-investigation
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/22.png" alt="On Demand Hooks" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/12.png" alt="인프라 운영" width="50%" /></a>
 
 ---
 
-## Distributing Skills
+## 스킬 만들기 팁
 
-Two ways to share skills with your team:
-- **Check into your repo** (under `.claude/skills`) — best for smaller teams working across relatively few repos
-- **Make a plugin** and have a Claude Code Plugin marketplace where users can upload and install plugins
+효과적인 스킬을 작성하기 위한 9가지 모범 사례와 함께, 배포 및 측정에 대한 안내입니다.
 
-Every skill that is checked in also adds a little bit to the context of the model. As you scale, an internal plugin marketplace allows you to distribute skills and let your team decide which ones to install.
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/23.png" alt="Distributing Skills" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/13.png" alt="스킬 만들기 팁 표" width="50%" /></a>
 
 ---
 
-## Managing a Marketplace
+### 팁 1: 뻔한 내용은 적지 마세요
 
-There isn't a centralized team that decides which skills go into a marketplace. Instead, try and find the most useful skills organically. Upload to a sandbox folder in GitHub and point people to it in Slack or other forums. Once a skill has gotten traction (which is up to the skill owner to decide), they can put in a PR to move it into the marketplace. Curation before release is important to avoid redundant skills.
+Claude Code는 여러분의 코드베이스에 대해 많이 알고 있고, Claude는 코딩에 대해, 그리고 여러 기본적인 관점에 대해서도 많이 알고 있습니다. 주로 지식을 담는 스킬을 공개한다면, Claude가 평소의 사고방식에서 벗어나도록 만드는 정보에 집중하세요. frontend design 스킬이 좋은 예입니다. 이 스킬은 고객과 함께 반복 작업을 거치며 Claude의 디자인 감각을 높이도록 만들어졌고, Inter 폰트나 보라색 그라데이션 같은 흔한 패턴을 피하도록 합니다.
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/24.png" alt="Managing a Marketplace" width="50%" /></a>
-
----
-
-## Composing Skills
-
-You may want to have skills that depend on each other. For example, a file upload skill that uploads a file, and a CSV generation skill that makes a CSV and uploads it. This sort of dependency management is not natively built into marketplaces or skills yet, but you can just reference other skills by name, and the model will invoke them if they are installed.
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/25.png" alt="Composing Skills" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/14.png" alt="뻔한 내용은 적지 마세요" width="50%" /></a>
 
 ---
 
-## Measuring Skills
+### 팁 2: 함정(Gotchas) 섹션을 만드세요
 
-To understand how a skill is doing, use a PreToolUse hook that lets you log skill usage within the company. This means you can find skills that are popular or are undertriggering compared to expectations.
+어떤 스킬에서든 가장 가치 있는 내용은 함정(Gotchas) 섹션입니다. 이 섹션은 Claude가 스킬을 사용할 때 자주 실패하는 지점을 바탕으로 채워 나가야 합니다. 이상적으로는 시간이 지나면서 스킬을 업데이트해 이런 함정들을 계속 기록해 두는 것이 좋습니다.
 
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/26.png" alt="Measuring Skills" width="50%" /></a>
-
----
-
-## Conclusion
-
-Skills are incredibly powerful, flexible tools for agents, but it's still early and we're all figuring out how to use them best. Think of this more as a grab bag of useful tips that we've seen work than a definitive guide. The best way to understand skills is to get started, experiment, and see what works for you. Most of ours began as a few lines and a single gotcha, and got better because people kept adding to them as Claude hit new edge cases.
-
-<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/27.png" alt="Conclusion" width="50%" /></a>
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/15.png" alt="함정 섹션을 만드세요" width="50%" /></a>
 
 ---
 
-## Sources
+### 팁 3: 파일 시스템과 단계적 공개를 활용하세요
 
-- [Thariq (@trq212) on X — March 17, 2026](https://x.com/trq212/status/2033949937936085378)
-- [Skilljar — Agent Skills course](https://code.claude.com/docs/en/skills)
+스킬은 단순한 마크다운 파일이 아니라 폴더입니다. 파일 시스템 전체를 컨텍스트 설계와 단계적 공개(필요할 때 필요한 정보만 꺼내 보여주는 방식)의 수단으로 생각해야 합니다. 스킬에 어떤 파일이 있는지 Claude에게 알려주면, Claude는 적절한 때에 그 파일을 읽습니다. 가장 간단한 형태는 다른 마크다운 파일을 가리키는 것입니다. 예를 들어 자세한 함수 시그니처와 사용 예시를 `references/api.md`로 분리할 수 있습니다. 참고 자료, 스크립트, 예시 등을 각각 폴더로 둘 수도 있습니다.
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/16.png" alt="단계적 공개" width="50%" /></a>
+
+---
+
+### 팁 4: Claude를 너무 틀에 가두지 마세요
+
+Claude는 대체로 지시를 충실히 따르려고 합니다. 그리고 스킬은 여러 번 재사용되기 때문에, 지시를 지나치게 구체적으로 쓰지 않도록 주의해야 합니다. Claude에게 필요한 정보는 주되, 상황에 맞게 대처할 수 있는 유연함도 주세요. 단계별로 정해진 지시 대신 목표와 제약 조건을 알려주세요.
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/17.png" alt="Claude를 너무 틀에 가두지 마세요" width="50%" /></a>
+
+---
+
+### 팁 5: 초기 설정을 고민하세요
+
+어떤 스킬은 사용자로부터 받은 정보로 초기 설정을 해야 할 수도 있습니다. 좋은 방법은 이 설정 정보를 스킬 디렉터리 안의 `config.json` 파일에 저장하는 것입니다. 설정이 되어 있지 않으면 에이전트가 사용자에게 정보를 물어볼 수 있습니다. Claude에게 AskUserQuestion 도구를 사용해 구조화된 객관식 질문을 하도록 지시할 수도 있습니다.
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/18.png" alt="초기 설정을 고민하세요" width="50%" /></a>
+
+---
+
+### 팁 6: 설명(description) 필드는 모델을 위한 것입니다
+
+Claude Code는 세션을 시작할 때 사용 가능한 모든 스킬과 각 설명을 목록으로 만듭니다. Claude는 이 목록을 훑어보며 "이 요청에 맞는 스킬이 있나?"를 판단합니다. 즉, 설명 필드는 요약이 아니라 이 스킬을 **언제 실행해야 하는지**에 대한 설명입니다. 모델이 읽는다는 생각으로 작성하세요.
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/19.png" alt="설명 = 실행 조건" width="50%" /></a>
+
+---
+
+### 팁 7: 기억과 데이터 저장
+
+일부 스킬은 안에 데이터를 저장해서 일종의 기억을 가질 수 있습니다. 내용을 덧붙이기만 하는 간단한 텍스트 로그 파일이나 JSON 파일부터, SQLite 데이터베이스처럼 복잡한 것까지 무엇이든 데이터 저장에 쓸 수 있습니다. 스킬 디렉터리에 저장된 데이터는 스킬을 업그레이드할 때 지워질 수 있으므로, 플러그인마다 안정적으로 유지되는 폴더인 `${CLAUDE_PLUGIN_DATA}`에 데이터를 저장하세요.
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/20.png" alt="기억과 데이터 저장" width="50%" /></a>
+
+---
+
+### 팁 8: 스크립트를 저장하고 코드를 생성하게 하세요
+
+Claude에게 줄 수 있는 가장 강력한 도구 중 하나는 코드입니다. Claude에게 스크립트와 라이브러리를 주면, 기본 코드를 매번 다시 만드는 대신 기능을 조합하고 다음에 무엇을 할지 결정하는 데 시간을 쓸 수 있습니다. 그러면 Claude는 더 고급 분석을 위해 이 기능들을 조합하는 스크립트를 그때그때 만들어낼 수 있습니다.
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/21.png" alt="스크립트를 저장하고 코드를 생성하게 하세요" width="50%" /></a>
+
+---
+
+### 팁 9: 필요할 때만 켜지는 훅
+
+스킬에는 해당 스킬이 호출될 때만 활성화되어 세션이 끝날 때까지 유지되는 훅을 넣을 수 있습니다. 항상 실행되기를 원하지는 않지만 가끔은 매우 유용한, 좀 더 강한 규칙을 가진 훅에 이 방식을 쓰세요.
+
+**예시:**
+- `/careful` — Bash에 대한 PreToolUse 매처를 통해 rm -rf, DROP TABLE, force-push, kubectl delete를 차단합니다
+- `/freeze` — 특정 디렉터리 밖에서의 모든 Edit/Write를 차단합니다
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/22.png" alt="필요할 때만 켜지는 훅" width="50%" /></a>
+
+---
+
+## 스킬 배포하기
+
+팀과 스킬을 공유하는 두 가지 방법이 있습니다.
+- **저장소에 함께 올리기** (`.claude/skills` 아래) — 비교적 적은 수의 저장소에서 일하는 작은 팀에 가장 적합합니다
+- **플러그인으로 만들기** — 사용자가 플러그인을 올리고 설치할 수 있는 Claude Code Plugin 마켓플레이스를 운영합니다
+
+저장소에 올린 스킬은 하나하나가 모델의 컨텍스트를 조금씩 늘립니다. 규모가 커지면 사내 플러그인 마켓플레이스를 통해 스킬을 배포하고, 팀원들이 어떤 스킬을 설치할지 직접 정하게 할 수 있습니다.
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/23.png" alt="스킬 배포하기" width="50%" /></a>
+
+---
+
+## 마켓플레이스 관리하기
+
+어떤 스킬을 마켓플레이스에 넣을지 결정하는 중앙 팀은 따로 없습니다. 대신 가장 유용한 스킬이 자연스럽게 드러나도록 합니다. GitHub의 샌드박스 폴더에 올리고 Slack이나 다른 커뮤니티에서 사람들에게 알려주세요. 스킬이 호응을 얻으면(그 판단은 스킬 담당자가 합니다) PR을 올려 마켓플레이스로 옮길 수 있습니다. 중복된 스킬을 피하려면 공개 전에 선별하는 과정이 중요합니다.
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/24.png" alt="마켓플레이스 관리하기" width="50%" /></a>
+
+---
+
+## 스킬 조합하기
+
+서로 의존하는 스킬을 만들고 싶을 수도 있습니다. 예를 들어 파일을 업로드하는 파일 업로드 스킬과, CSV를 만들어 업로드하는 CSV 생성 스킬이 있다고 해봅시다. 이런 의존성 관리는 아직 마켓플레이스나 스킬에 기본 기능으로 들어 있지 않지만, 다른 스킬을 이름으로 언급하기만 하면 해당 스킬이 설치되어 있을 경우 모델이 알아서 호출합니다.
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/25.png" alt="스킬 조합하기" width="50%" /></a>
+
+---
+
+## 스킬 측정하기
+
+스킬이 얼마나 잘 쓰이고 있는지 파악하려면, 회사 내 스킬 사용 기록을 남기는 PreToolUse 훅을 사용하세요. 이렇게 하면 인기 있는 스킬이나, 기대만큼 실행되지 않는 스킬을 찾아낼 수 있습니다.
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/26.png" alt="스킬 측정하기" width="50%" /></a>
+
+---
+
+## 마무리
+
+스킬은 에이전트를 위한 매우 강력하고 유연한 도구이지만, 아직 초기 단계이고 우리 모두 가장 좋은 사용법을 찾아가는 중입니다. 이 글은 확정된 가이드라기보다 효과를 본 유용한 팁 모음으로 생각해 주세요. 스킬을 이해하는 가장 좋은 방법은 직접 시작해서 실험해 보고 무엇이 잘 맞는지 확인하는 것입니다. 저희 스킬도 대부분 몇 줄의 내용과 함정 하나로 시작했고, Claude가 새로운 예외 상황을 만날 때마다 사람들이 계속 내용을 보태면서 점점 좋아졌습니다.
+
+<a href="https://x.com/trq212/status/2033949937936085378"><img src="assets/thariq-26-3-17/27.png" alt="마무리" width="50%" /></a>
+
+---
+
+## 출처
+
+- [Thariq (@trq212) on X — 2026년 3월 17일](https://x.com/trq212/status/2033949937936085378)
+- [Skilljar — Agent Skills 강좌](https://code.claude.com/docs/en/skills)
 - [Skill Creator](https://code.claude.com/docs/en/skills)
