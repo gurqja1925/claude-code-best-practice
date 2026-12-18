@@ -1,47 +1,47 @@
-# Claude Memory
+# Claude 메모리
 
-Persistent context via CLAUDE.md files — how to write them and how they load in monorepos.
+CLAUDE.md 파일로 계속 유지되는 맥락 정보 — 어떻게 작성하고, 모노레포에서는 어떻게 불러와지는지 알아봅니다.
 
 <table width="100%">
 <tr>
-<td><a href="../">← Back to Claude Code Best Practice</a></td>
+<td><a href="../">← Claude Code 모범 사례로 돌아가기</a></td>
 <td align="right"><img src="../!/claude-jumping.svg" alt="Claude" width="60" /></td>
 </tr>
 </table>
 
 ---
 
-## 1. Writing a Good CLAUDE.md
+## 1. 좋은 CLAUDE.md 작성하기
 
-A well-structured CLAUDE.md is the single most impactful way to improve Claude Code's output for your project. Humanlayer has an excellent guide covering what to include, how to structure it, and common pitfalls.
+잘 정리된 CLAUDE.md는 내 프로젝트에서 Claude Code의 결과물을 좋게 만드는 가장 효과적인 방법입니다. Humanlayer가 무엇을 넣어야 하는지, 어떻게 구성해야 하는지, 흔히 하는 실수는 무엇인지 잘 정리한 안내서를 공개했습니다.
 
-- [Humanlayer - Writing a good Claude.md](https://www.humanlayer.dev/blog/writing-a-good-claude-md)
+- [Humanlayer - 좋은 Claude.md 작성법](https://www.humanlayer.dev/blog/writing-a-good-claude-md)
 
 ---
 
-## 2. CLAUDE.md in Large Monorepos
+## 2. 대형 모노레포에서의 CLAUDE.md
 
-When working with Claude Code in a monorepo, understanding how CLAUDE.md files are loaded into context is crucial for organizing your project instructions effectively.
+모노레포(여러 프로젝트를 한 저장소에 모아 둔 구조)에서 Claude Code를 쓸 때는, CLAUDE.md 파일이 어떤 방식으로 맥락에 불러와지는지 알아야 프로젝트 지침을 효과적으로 정리할 수 있습니다.
 
 <p align="center">
-  <a href="https://x.com/bcherny/status/2016339448863355206"><img src="assets/claude-memory/claude-memory-monorepo.jpg" alt="CLAUDE.md loading in monorepos" width="600"></a>
+  <a href="https://x.com/bcherny/status/2016339448863355206"><img src="assets/claude-memory/claude-memory-monorepo.jpg" alt="모노레포에서 CLAUDE.md를 불러오는 방식" width="600"></a>
 </p>
 
-### The Two Loading Mechanisms
+### 두 가지 불러오기 방식
 
-Claude Code uses two distinct mechanisms for loading CLAUDE.md files:
+Claude Code는 CLAUDE.md 파일을 서로 다른 두 가지 방식으로 불러옵니다:
 
-#### Ancestor Loading (UP the directory tree)
+#### 상위 폴더 불러오기 (폴더 구조를 위로)
 
-When you start Claude Code, it walks **upward** from your current working directory toward the filesystem root and loads every CLAUDE.md it finds along the way. These files are loaded **immediately at startup**.
+Claude Code를 시작하면 현재 작업 폴더에서 파일 시스템 맨 꼭대기(루트)까지 **위쪽으로** 올라가면서 찾은 CLAUDE.md를 모두 불러옵니다. 이 파일들은 **시작하자마자 바로** 불러와집니다.
 
-#### Descendant Loading (DOWN the directory tree)
+#### 하위 폴더 불러오기 (폴더 구조를 아래로)
 
-CLAUDE.md files in subdirectories below your current working directory are **NOT loaded at launch**. They are only included when Claude reads files in those subdirectories during your session. This is known as **lazy loading**.
+현재 작업 폴더 아래에 있는 하위 폴더의 CLAUDE.md 파일은 **시작할 때 불러오지 않습니다**. 작업 도중 Claude가 그 하위 폴더의 파일을 읽을 때에만 포함됩니다. 이를 **지연 로딩(lazy loading)** 이라고 합니다.
 
-### Example Monorepo Structure
+### 모노레포 구조 예시
 
-Consider a typical monorepo with separate directories for different components:
+구성 요소마다 폴더가 나뉜 일반적인 모노레포를 예로 들어 보겠습니다:
 
 ```
 /mymonorepo/
@@ -54,68 +54,68 @@ Consider a typical monorepo with separate directories for different components:
     └── CLAUDE.md      # API-specific instructions
 ```
 
-### Scenario 1: Running Claude Code from the Root Directory
+### 상황 1: 최상위 폴더에서 Claude Code 실행하기
 
-When you run Claude Code from `/mymonorepo/`:
+`/mymonorepo/`에서 Claude Code를 실행하는 경우:
 
 ```bash
 cd /mymonorepo
 claude
 ```
 
-| File | Loaded at Launch? | Reason |
+| 파일 | 시작할 때 불러오나요? | 이유 |
 |------|-------------------|--------|
-| `/mymonorepo/CLAUDE.md` | Yes | It's your current working directory |
-| `/mymonorepo/frontend/CLAUDE.md` | No | Loaded only when you read/edit files in `frontend/` |
-| `/mymonorepo/backend/CLAUDE.md` | No | Loaded only when you read/edit files in `backend/` |
-| `/mymonorepo/api/CLAUDE.md` | No | Loaded only when you read/edit files in `api/` |
+| `/mymonorepo/CLAUDE.md` | 예 | 현재 작업 폴더이기 때문입니다 |
+| `/mymonorepo/frontend/CLAUDE.md` | 아니요 | `frontend/` 안의 파일을 읽거나 고칠 때만 불러옵니다 |
+| `/mymonorepo/backend/CLAUDE.md` | 아니요 | `backend/` 안의 파일을 읽거나 고칠 때만 불러옵니다 |
+| `/mymonorepo/api/CLAUDE.md` | 아니요 | `api/` 안의 파일을 읽거나 고칠 때만 불러옵니다 |
 
-### Scenario 2: Running Claude Code from a Component Directory
+### 상황 2: 구성 요소 폴더에서 Claude Code 실행하기
 
-When you run Claude Code from `/mymonorepo/frontend/`:
+`/mymonorepo/frontend/`에서 Claude Code를 실행하는 경우:
 
 ```bash
 cd /mymonorepo/frontend
 claude
 ```
 
-| File | Loaded at Launch? | Reason |
+| 파일 | 시작할 때 불러오나요? | 이유 |
 |------|-------------------|--------|
-| `/mymonorepo/CLAUDE.md` | Yes | It's an ancestor directory |
-| `/mymonorepo/frontend/CLAUDE.md` | Yes | It's your current working directory |
-| `/mymonorepo/backend/CLAUDE.md` | No | Different branch of the directory tree |
-| `/mymonorepo/api/CLAUDE.md` | No | Different branch of the directory tree |
+| `/mymonorepo/CLAUDE.md` | 예 | 상위 폴더이기 때문입니다 |
+| `/mymonorepo/frontend/CLAUDE.md` | 예 | 현재 작업 폴더이기 때문입니다 |
+| `/mymonorepo/backend/CLAUDE.md` | 아니요 | 폴더 구조에서 다른 갈래에 있습니다 |
+| `/mymonorepo/api/CLAUDE.md` | 아니요 | 폴더 구조에서 다른 갈래에 있습니다 |
 
-### Key Takeaways
+### 핵심 정리
 
-1. **Ancestors always load at startup** — Claude walks UP the directory tree and loads all CLAUDE.md files it finds. This ensures you always have access to root-level, repository-wide instructions.
+1. **상위 폴더는 항상 시작할 때 불러옵니다** — Claude는 폴더 구조를 위로 올라가며 찾은 CLAUDE.md를 모두 불러옵니다. 그래서 최상위에 둔 저장소 전체 지침은 언제나 적용됩니다.
 
-2. **Descendants load lazily** — Subdirectory CLAUDE.md files only load when you interact with files in those subdirectories. This prevents irrelevant context from bloating your session.
+2. **하위 폴더는 필요할 때 불러옵니다** — 하위 폴더의 CLAUDE.md는 그 폴더의 파일을 다룰 때만 불러옵니다. 덕분에 상관없는 내용이 세션을 무겁게 만들지 않습니다.
 
-3. **Siblings never load** — If you're working in `frontend/`, you won't get `backend/CLAUDE.md` or `api/CLAUDE.md` loaded into context.
+3. **옆 폴더는 절대 불러오지 않습니다** — `frontend/`에서 작업 중이라면 `backend/CLAUDE.md`나 `api/CLAUDE.md`는 맥락에 들어오지 않습니다.
 
-4. **Global CLAUDE.md** — You can also place a CLAUDE.md at `~/.claude/CLAUDE.md` in your home folder, which applies to ALL Claude Code sessions regardless of project.
+4. **전역 CLAUDE.md** — 홈 폴더의 `~/.claude/CLAUDE.md`에 CLAUDE.md를 둘 수도 있습니다. 이 파일은 프로젝트와 상관없이 모든 Claude Code 세션에 적용됩니다.
 
-### Why This Design Works for Monorepos
+### 이 방식이 모노레포에 잘 맞는 이유
 
-- **Shared instructions propagate down** — Root-level CLAUDE.md contains repository-wide conventions, coding standards, and common patterns that apply everywhere.
+- **공통 지침은 아래로 전달됩니다** — 최상위 CLAUDE.md에는 저장소 전체에 적용되는 규칙, 코딩 기준, 공통 패턴을 담습니다.
 
-- **Component-specific instructions stay isolated** — Frontend developers don't need backend-specific instructions cluttering their context, and vice versa.
+- **구성 요소별 지침은 따로 유지됩니다** — 프론트엔드 개발자는 백엔드 전용 지침이 맥락을 어지럽힐 일이 없고, 그 반대도 마찬가지입니다.
 
-- **Context is optimized** — By lazily loading descendant CLAUDE.md files, Claude Code avoids loading potentially hundreds of kilobytes of irrelevant instructions at startup.
+- **맥락이 효율적으로 관리됩니다** — 하위 폴더의 CLAUDE.md를 필요할 때만 불러오기 때문에, 시작할 때 상관없는 지침을 수백 킬로바이트씩 불러오는 일을 피할 수 있습니다.
 
-### Best Practices
+### 모범 사례
 
-1. **Put shared conventions in root CLAUDE.md** — Coding standards, commit message formats, PR templates, and other repository-wide guidelines.
+1. **공통 규칙은 최상위 CLAUDE.md에 넣으세요** — 코딩 기준, 커밋 메시지 형식, PR 템플릿 등 저장소 전체에 적용되는 지침입니다.
 
-2. **Put component-specific instructions in component CLAUDE.md** — Framework-specific patterns, component architecture, testing conventions unique to that component.
+2. **구성 요소별 지침은 해당 구성 요소의 CLAUDE.md에 넣으세요** — 그 구성 요소에만 해당하는 프레임워크 패턴, 구조, 테스트 규칙 등입니다.
 
-3. **Use CLAUDE.local.md for personal preferences** — Add it to `.gitignore` for instructions that shouldn't be shared with the team.
+3. **개인 취향은 CLAUDE.local.md에 넣으세요** — 팀과 공유하지 않을 지침이라면 이 파일을 `.gitignore`에 추가하세요.
 
 ---
 
-## Sources
+## 출처
 
-- [Claude Code Documentation - How Claude Looks Up Memories](https://code.claude.com/docs/en/memory#how-claude-looks-up-memories)
-- [Boris Cherny on X - Clarification on CLAUDE.md Loading](https://x.com/bcherny/status/2016339448863355206)
-- [Humanlayer - Writing a good Claude.md](https://www.humanlayer.dev/blog/writing-a-good-claude-md)
+- [Claude Code 문서 - Claude가 메모리를 찾는 방식](https://code.claude.com/docs/en/memory#how-claude-looks-up-memories)
+- [X의 Boris Cherny - CLAUDE.md 불러오기 방식에 대한 설명](https://x.com/bcherny/status/2016339448863355206)
+- [Humanlayer - 좋은 Claude.md 작성법](https://www.humanlayer.dev/blog/writing-a-good-claude-md)
