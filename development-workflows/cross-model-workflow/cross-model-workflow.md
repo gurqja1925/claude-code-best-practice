@@ -1,8 +1,8 @@
-# Cross-Model (Claude Code + Codex) Workflow
+# 크로스 모델 (Claude Code + Codex) 작업 흐름
 
-based on [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) and [codex-cli-best-practice](https://github.com/shanraisshan/codex-cli-best-practice)
+[claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice)와 [codex-cli-best-practice](https://github.com/shanraisshan/codex-cli-best-practice)를 바탕으로 만들었습니다
 
-## Workflow
+## 작업 흐름
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -48,8 +48,8 @@ based on [claude-code-best-practice](https://github.com/shanraisshan/claude-code
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-## How cross-model workflow actually looks in production
+## 실제 현장에서 크로스 모델 작업 흐름은 이렇게 보입니다
 
-![Cross-Model Workflow](assets/cross-model-workflow.png)
+![크로스 모델 작업 흐름](assets/cross-model-workflow.png)
 
-*Last Updated: 2026-03-06*
+*마지막 업데이트: 2026-03-06*
